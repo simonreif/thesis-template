@@ -1,0 +1,14 @@
+.Rproj.user
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.RData
+*.RData
+.RDataTmp
+.Ruserdata
+.DS_Store
+*_cache/
+/cache/
+.luarc.json
+README_files/
+README.html

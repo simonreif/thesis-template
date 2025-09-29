@@ -1,0 +1,693 @@
+%***********************************************************
+% FAU Master Thesis Template
+% Simon Reif 
+% 29 September 2025
+%
+% Preamble
+% This tex code is use to be run together with the
+% corresponding Quarto file.
+%***********************************************************
+
+% Packages
+\documentclass[12pt,a4paper,oneside,titlepage]{article} % Layout
+\usepackage{amsmath, amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,txfonts} % Even more symbols
+\usepackage[T1]{fontenc}
+\usepackage[onehalfspacing]{setspace}
+\usepackage[strict=true, style=american]{csquotes}
+\usepackage[lmargin=1.2in,rmargin=1.2in,tmargin=1.2in,bmargin=1.2in]{geometry}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{subcaption}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fontspec}
+\usepackage{titling}
+\usepackage[style=apa]{biblatex}
+\usepackage[linktoc=all, colorlinks=true]{hyperref}
+\usepackage{placeins}
+\usepackage{setspace}
+\usepackage{pdflscape} 
+
+
+% Use packages from YMAL header:
+\usepackage{bm}
+\usepackage{setspace}
+\usepackage{lipsum}
+
+% Set text format
+\setmainfont[BoldFont=LinLibertine_RB.ttf,
+ItalicFont=LinLibertine_RI.ttf]{LinLibertine_R.ttf}
+\definecolor{footnotecolor}{RGB}{82,125,164}
+
+% Add new pandocbounced command to comply with pandoc update 3.5
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+\makeatother
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% Add Bib file from YMAL Header
+\addbibresource{../zExamplereferences.bib}
+
+% Print references
+ 
+\makeatletter
+\@ifundefined{date}{}{\date{}}
+\setcounter{page}{1}
+
+\makeatletter
+\renewcommand\@makefnmark{\hbox{\@textsuperscript{\normalfont\color{footnotecolor}\@thefnmark}}}
+\renewcommand\@makefntext[1]{%
+  \parindent 1em\noindent
+            \hb@xt@1.8em{%
+                \hss\@textsuperscript{\normalfont\@thefnmark}}#1}
+\makeatother
+
+% Make font size of minipage scriptsize by default s.t. table notes are small
+
+\hypersetup{
+		pdftitle={Example Master Thesis Title - With a rather long Story},
+			pdfauthor={Student Name},
+					colorlinks=true,
+	linkcolor={[RGB]{82,125,164}},
+	filecolor={[RGB]{82,125,164}},
+	citecolor={[RGB]{82,125,164}},
+	urlcolor={[RGB]{82,125,164}},
+	pdfcreator={LaTeX via pandoc}}
+
+\begin{document}
+
+%***********************************************************
+% Title page
+%***********************************************************
+\begin{titlepage}
+	\vspace{20pt}
+    \begin{minipage}{14cm}
+		\rule{\linewidth}{0.5mm} 
+		\centering{
+	\vspace{2pt}\\	
+         {\huge\textbf{Example Master Thesis Title - With a rather long
+Story}} 
+		}
+		\rule{\linewidth}{0.5mm} 
+    \end{minipage}
+
+    \begin{minipage}{14cm}
+\vspace{60pt}
+			\centerline{\large{\textbf{Master Thesis}}}
+    \end{minipage}
+
+    \begin{minipage}{14cm}
+		\vspace{15pt}\centerline{written under the supervision of}
+				\centerline{Prof.~Dr.~Simon Reif} 
+				\centerline{Professorship for Economics (Health Care Markets)} 
+				\centerline{Department of Economics, Business and Society} 
+				\centerline{FAU Erlangen-Nürnberg} 
+    \end{minipage}
+
+    \begin{minipage}{14cm}
+\vspace{20pt}
+\centerline{\textbf{29 September 2025}} 
+    \end{minipage}
+
+
+    \begin{minipage}{14cm}
+\vspace{140pt}
+\textbf{Student Name} \newline	
+Hauptmarkt 1\newline
+90402 Nürnberg\newline
+Email: master.student@fau.de \newline
+Student Registration No.: 987654321\newline
+Degree: M.Sc. Economics
+    \end{minipage}
+\thispagestyle{empty}
+\end{titlepage}
+
+\setcounter{page}{1}
+\pagenumbering{roman}
+{\hypersetup{linkcolor = black} \tableofcontents}
+\clearpage
+{\hypersetup{linkcolor = black} \listoffigures}
+\clearpage
+{\hypersetup{linkcolor = black} \listoftables}
+\clearpage
+
+
+%***********************************************************
+% Main Text
+%***********************************************************
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\interfootnotelinepenalty=10000
+\clearpage
+\newpage{}
+
+% Start the main text
+\section{Introduction}\label{introduction}
+
+Quarto enables you to weave together content and executable code. To
+learn more about Quarto see \url{https://quarto.org}.\footnote{Here, we
+  have an excellent example of a footnote.} If you are interested in
+incentives in health insurance risk adjustment schemes, check out
+\textcite{reifSettingIncentivesRight2025}. You can easily refer to parts
+of the paper such as Figure~\ref{fig-eventstudy} or
+Table~\ref{tbl-regression2}. Sometimes one might need equations. Just
+use \LaTeX~for this in the text to show that \(2^{2} > 3\). You can do
+it like this:
+
+\[
+\frac{\partial S(\beta)}{\partial \beta} = -2X^\top (y - X\beta) = 0
+\]
+
+\[
+X^\top X \hat{\beta} = X^\top y
+\]
+
+\[
+\hat{\bm{\beta}} = (X^\top X)^{-1} X^\top y
+\]
+
+\lipsum[2-4]
+\clearpage
+
+\section{Figures}\label{figures}
+
+\begin{figure}[h]
+
+\caption{\label{fig-hist}Distribution of height (in cm) in random data}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/histogram-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the table. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\lipsum[2-4]
+
+\begin{figure}[h]
+
+\caption{\label{fig-barchart}Number of Federal States by Country}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/Barchart-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the table. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\lipsum[1-2]
+
+\begin{figure}[h]
+
+\caption{\label{fig-ts1}Displaying how things evolve over time}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/tsplot1-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\lipsum[1-2]
+
+\begin{figure}[h]
+
+\caption{\label{fig-scatterplot}Two groups have very different values}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/scatterplot-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\lipsum[1]
+
+\begin{figure}[h]
+
+\caption{\label{fig-dotplot}Visualizing distributions with few
+observations}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/dotplot-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\lipsum[1-2]
+
+\begin{figure}[h]
+
+\caption{\label{fig-eventstudy}Coefficients relative to treatment time}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/eventstudy-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\begin{figure}[h]
+
+\caption{\label{fig-choro}This is a choropleth map}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/choro-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\begin{figure}[h]
+
+\caption{\label{fig-indic}This is an indicator map}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/indic-1.pdf}}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh. Phasellus at
+purus et libero laciniadictum. Fusce aliquet. Nulla eu ante placerat leo
+semper dictum. Mauris metus. Curabitur lobortis. Curabitursollicitudin
+hendrerit nunc. Donec ultrices lacus id ipsum.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\section{Tables}\label{tables}
+
+\lipsum[1-2]
+\clearpage
+
+\begin{table}[h]
+
+\caption{\label{tbl-descriptives}Descriptive statistics by group}
+
+\centering{
+
+\fontsize{12.0pt}{14.4pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc}
+\toprule
+\textbf{Characteristic} & \textbf{0}, N = 265 & \textbf{1}, N = 235 \\ 
+\midrule\addlinespace[2.5pt]
+Survival & 0.16 (0.37) & 0.47 (0.50) \\ 
+Age in years & 49.86 (16.75) & 50.50 (17.93) \\ 
+Female & 0.51 (0.50) & 0.52 (0.50) \\ 
+Severity Score & 0.39 (0.49) & 0.36 (0.48) \\ 
+\bottomrule
+\end{tabular*}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} Here is additional information on the table, which can
+be lengthy. It does not have to be but in order to check for line
+breaks, it makes sense to have it this way. It does not have to be but
+in order to check for line breaks, it makes sense to have it this way.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{table}%
+
+\lipsum[1-2]
+\clearpage
+
+\begin{table}[h]
+
+\caption{\label{tbl-regression}Linear Regression Models}
+
+\centering{
+
+\fontsize{12.0pt}{14.4pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Full Sample} & \multicolumn{2}{c}{Men} & \multicolumn{2}{c}{Women} \\ 
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+  & (I) & (II) & (III) & (IV) & (V) & (VI) \\ 
+\midrule\addlinespace[2.5pt]
+Treatment & 0.310*** & 0.299*** & 0.337*** & 0.326*** & 0.284*** & 0.267*** \\ 
+{} & {(0.040)} & {(0.038)} & {(0.057)} & {(0.053)} & {(0.055)} & {(0.054)} \\ 
+N & 500 & 500 & 242 & 242 & 258 & 258 \\ 
+R² & 0.11 & 0.20 & 0.13 & 0.25 & 0.10 & 0.17 \\ 
+\bottomrule
+\end{tabular*}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} Here is additional information on the table, which can
+be lengthy. It does not have to be but in order to check for line
+breaks, it makes sense to have it this way. It does not have to be but
+in order to check for line breaks, it makes sense to have it this way.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{table}%
+
+\lipsum[1-2]
+\clearpage
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\printbibliography[heading=none]
+
+\clearpage
+
+\newpage{}
+
+\section*{Appendix}\label{appendix}
+\addcontentsline{toc}{section}{Appendix}
+
+% Always keep this code if you want to use an appendix
+
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\FloatBarrier
+
+\begin{table}[h]
+
+\caption{\label{tbl-regression2}Linear Regression Models for the
+Appendix}
+
+\centering{
+
+\fontsize{12.0pt}{14.4pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Full Sample} & \multicolumn{2}{c}{Men} & \multicolumn{2}{c}{Women} \\ 
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+  & (I) & (II) & (III) & (IV) & (V) & (VI) \\ 
+\midrule\addlinespace[2.5pt]
+Treatment & 0.310*** & 0.299*** & 0.337*** & 0.326*** & 0.284*** & 0.267*** \\ 
+{} & {(0.040)} & {(0.038)} & {(0.057)} & {(0.053)} & {(0.055)} & {(0.054)} \\ 
+N & 500 & 500 & 242 & 242 & 258 & 258 \\ 
+R² & 0.11 & 0.20 & 0.13 & 0.25 & 0.10 & 0.17 \\ 
+\bottomrule
+\end{tabular*}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} Here is additional information on the table, which can
+be lengthy. It does not have to be but in order to check for line
+breaks, it makes sense to have it this way. It does not have to be but
+in order to check for line breaks, it makes sense to have it this way.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{table}%
+
+\begin{figure}[h]
+
+\caption{\label{fig-two}Complex figure with two parts}
+
+\centering{
+
+\begin{figure}[H]
+
+\begin{minipage}{0.05\linewidth}
+~\end{minipage}%
+%
+\begin{minipage}{0.35\linewidth}
+\subcaption{\label{}Time Series}
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/jointplot-1.pdf}}
+
+\end{minipage}%
+%
+\begin{minipage}{0.20\linewidth}
+~\end{minipage}%
+%
+\begin{minipage}{0.35\linewidth}
+\subcaption{\label{}Scatterplot}
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/jointplot-2.pdf}}
+
+\end{minipage}%
+%
+\begin{minipage}{0.05\linewidth}
+~\end{minipage}%
+
+\end{figure}%
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\begin{figure}[h]
+
+\caption{\label{fig-complex}Complex figure with three parts}
+
+\centering{
+
+\begin{figure}[H]
+
+\begin{minipage}{0.45\linewidth}
+\subcaption{\label{}Time Series}
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/complexplot-1.pdf}}
+
+\end{minipage}%
+%
+\begin{minipage}{0.10\linewidth}
+~\end{minipage}%
+%
+\begin{minipage}{0.45\linewidth}
+\subcaption{\label{}Scatterplot}
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/complexplot-2.pdf}}
+
+\end{minipage}%
+\newline
+\begin{minipage}{\linewidth}
+\subcaption{\label{}Histogram}
+
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/complexplot-3.pdf}}
+
+\end{minipage}%
+\newline
+\begin{minipage}{0.35\linewidth}
+~\end{minipage}%
+%
+\begin{minipage}{0.30\linewidth}
+\pandocbounded{\includegraphics[keepaspectratio]{example_thesis_files/figure-pdf/complexplot-4.pdf}}\end{minipage}%
+%
+\begin{minipage}{0.35\linewidth}
+~\end{minipage}%
+
+\end{figure}%
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{figure}%
+
+\begin{landscape}
+
+\begin{table}[H]
+
+\caption{\label{tbl-regression3}Linear Regression Models as a Sideways
+Table}
+
+\centering{
+
+\fontsize{12.0pt}{14.4pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Full Sample} & \multicolumn{2}{c}{Men} & \multicolumn{2}{c}{Women} \\ 
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+  & (I) & (II) & (III) & (IV) & (V) & (VI) \\ 
+\midrule\addlinespace[2.5pt]
+Treatment & 0.310*** & 0.299*** & 0.337*** & 0.326*** & 0.284*** & 0.267*** \\ 
+{} & {(0.040)} & {(0.038)} & {(0.057)} & {(0.053)} & {(0.055)} & {(0.054)} \\ 
+N & 500 & 500 & 242 & 242 & 258 & 258 \\ 
+R² & 0.11 & 0.20 & 0.13 & 0.25 & 0.10 & 0.17 \\ 
+\bottomrule
+\end{tabular*}
+
+\vspace{-5pt}
+\begin{minipage}{1.00\textwidth}
+\scriptsize
+\singlespacing
+
+\textbf{Notes:} You can use this text to provide further information
+about the figure. Nunc sed pede. Praesent vitaelectus. Praesent neque
+justo, vehicula eget, interdum id, facilisis et, nibh.
+
+\end{minipage}\vspace{15pt}
+
+}
+
+\end{table}%
+
+\end{landscape}
+\end{document}

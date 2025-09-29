@@ -1,0 +1,75 @@
+---
+title: "Title of the thesis"
+thesistype: "Master Thesis"
+author: "Student Name"
+street: "Hauptmarkt 1"
+place: "90402 Nürnberg"
+email: "master.student@fau.de"
+matnumb: "987654321"
+degree: "M.Sc. Economics"
+supervisor: "Prof. Dr. Simon Reif"
+
+date: today # Alternatively, enter a date as "1 May 2024"
+date-format: "D MMMM YYYY"
+
+pdf-engine: xelatex
+format:
+  pdf: 
+    template: FAUThesisTemplate.tex
+    keep-tex: true
+    cite-method: biblatex
+    
+filters:
+  - notes-block
+
+cap-location: top
+
+color-links: "82,125,164" # This the color for internal links and footnotes 
+# You can set an arbitrary RGB code here. When leaving empty, black is chosen as standard color
+bibliography: ../references.bib
+biblio-style: apa #Select from https://www.overleaf.com/learn/latex/Biblatex_bibliography_styles
+
+add-tex: |
+   \usepackage{bm}
+   
+editor: source
+---
+
+```{r Setup}
+#| echo: false
+#| warning: false
+#| message: false
+
+# Reload Setup s.t. everything renders as intended
+library(here)
+source(here("B_Prog/0setup.R"))
+```
+
+# Introduction
+Here comes the thesis
+
+
+
+\clearpage
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+\clearpage
+
+{{< pagebreak >}}
+
+# Appendix {.unnumbered}
+
+```{=tex}
+% Always keep this code if you want to use an appendix
+
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\FloatBarrier
+```
+
+Here is the Appendix.
